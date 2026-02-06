@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ product.brand }} - {{ langs[lang]['products'] }}{% endblock %}
+
+{% block content %}
+<div class="container my-10">
+    <div class="row">
+        <!-- Product Images -->
+        <div class="col-md-6">
+            {% if product.image_list and product.image_list|length > 0 %}
+            <div class="mb-4">
+                <img src="{{ url_for('static', filename='uploads/' + product.image_list[0]) }}"
+                     class="img-fluid rounded-3" alt="{{ product.brand }}">
+            </div>
+            {% if product.image_list|length > 1 %}
+            <div class="d-flex flex-wrap gap-2">
+                {% for img in product.image_list[1:] %}
+                    <img src="{{ url_for('static', filename='uploads/' + img) }}"
+                         class="img-thumbnail" style="width: 100px; height: 80px; object-fit: cover;" alt="{{ product.brand }}">
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="alert alert-secondary">لا توجد صور للمنتج</div>
+            {% endif %}
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3">{{ product.brand }}</h2>
+            <p class="text-muted mb-2"><strong>{{ langs[lang]['price'] }}:</strong> {{ "%.2f"|format(product.price) }} {{ langs[lang]['currency'] }}</p>
+            <p class="mb-3"><strong>{{ langs[lang]['specs'] }}:</strong> {{ product.specs }}</p>
+            <p class="mb-3"><strong>{{ langs[lang]['description'] }}:</strong> {{ product.description }}</p>
+            <p><strong>الحالة:</strong>
+                <span class="badge {{ 'bg-success' if product.is_active else 'bg-danger' }}">
+                    {{ 'مفعل' if product.is_active else 'معطل' }}
+                </span>
+            </p>
+            <a href="{{ url_for('dashboard', lang=lang) }}" class="btn btn-outline-primary mt-4">
+                <i class="fas fa-arrow-left me-2"></i>{{ langs[lang]['dashboard'] }}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

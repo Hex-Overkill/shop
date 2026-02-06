@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="position-relative min-vh-100 d-flex align-items-center justify-content-center p-4 overflow-hidden" style="background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);">
+
+    <!-- Background Circles -->
+    <div class="position-absolute top-0 start-0 rounded-circle bg-primary" 
+         style="width:25rem; height:25rem; transform: translate(-7rem,-7rem); opacity:0.15; animation: spin 120s linear infinite;"></div>
+    <div class="position-absolute bottom-0 end-0 rounded-circle bg-purple" 
+         style="width:25rem; height:25rem; transform: translate(7rem,7rem); opacity:0.15; animation: spin-reverse 120s linear infinite;"></div>
+
+    <!-- Login Card -->
+    <div class="card p-4 p-md-5 rounded-4 shadow-lg text-center position-relative" 
+         style="max-width: 28rem; background-color: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); animation: fadeInUp 0.8s forwards;">
+
+        <!-- Card Header -->
+        <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-3" 
+                 style="width:6rem; height:6rem; background-color: rgba(255,255,255,0.1); border-radius:1.5rem; transition: transform 0.3s;">
+                <i class="fas fa-lock fa-2x text-white"></i>
+            </div>
+            <h1 class="text-white fw-bold mb-2">{{ langs[lang]['login'] }}</h1>
+            <p class="text-white-50 mb-0">الدخول إلى لوحة التحكم</p>
+        </div>
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ url_for('login', lang=lang) }}">
+            <div class="mb-3 text-start">
+                <label class="form-label text-white fw-semibold">اسم المستخدم</label>
+                <input type="text" name="username" required class="form-control form-control-lg bg-white-10 text-white border-white-25" placeholder="username">
+            </div>
+            <div class="mb-4 text-start">
+                <label class="form-label text-white fw-semibold">كلمة المرور</label>
+                <input type="password" name="password" required class="form-control form-control-lg bg-white-10 text-white border-white-25" placeholder="password">
+            </div>
+            <button type="submit" class="btn btn-gradient w-100 btn-lg fw-bold text-white d-flex align-items-center justify-content-center gap-2">
+                <i class="fas fa-sign-in-alt"></i> {{ langs[lang]['login'] }}
+            </button>
+        </form>
+
+        
+    </div>
+</div>
+
+<!-- Professional Animations & Styles -->
+<style>
+/* Fade In Up */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Background Spin */
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes spin-reverse { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+
+/* Custom Gradient Button */
+.btn-gradient {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #1e40af, #6d28d9);
+}
+
+/* Transparent Input Backgrounds */
+.bg-white-10 { background-color: rgba(255,255,255,0.1) !important; }
+.border-white-25 { border-color: rgba(255,255,255,0.25) !important; }
+
+/* Card Hover Effect */
+.card:hover { transform: translateY(-4px); transition: transform 0.3s ease; }
+
+/* Input Focus Glow */
+.form-control:focus { 
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+    border-color: #3b82f6;
+}
+
+/* Card Header Icon Hover */
+.card .fa-lock:hover { transform: scale(1.1); transition: transform 0.3s ease; }
+</style>
+{% endblock %}
